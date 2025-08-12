@@ -1,3 +1,5 @@
+using ShopMVC.Context;
+
 namespace ShopMVC
 {
     public class Program
@@ -8,6 +10,7 @@ namespace ShopMVC
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddSingleton<ApplicationDbContext, ApplicationDbContext>();
 
             var app = builder.Build();
 
@@ -18,6 +21,7 @@ namespace ShopMVC
                 // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 app.UseHsts();
             }
+            
 
             app.UseHttpsRedirection();
             app.UseStaticFiles();
